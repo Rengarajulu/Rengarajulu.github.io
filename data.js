@@ -1,47 +1,56 @@
 // ============================================================
 //  All resume content lives here. Edit this file to update the
 //  game text; the levels are laid out automatically from it.
+//  Text in bullets: [ ] arrays is shown as bullet points.
 // ============================================================
 window.RESUME = {
   name: "Rengarajulu",
-  title: "Digital Engineer",
+  title: "Designer & Digital Engineer",
   tagline: "Dream beyond limits. Create beyond expectations.",
-  location: "Tiruchirappalli, Tamil Nadu, India",
 
-  bio:
-    "I'm an engineer by profession, a designer by passion, and an innovator by mindset. " +
-    "I enjoy turning creative ideas into meaningful products and solutions by blending technology, business, and design thinking. " +
-    "I'm naturally curious, love exploring new possibilities, and believe in learning by doing. " +
-    "My goal is to create things that make a difference and leave a lasting impact.",
+  about: {
+    title: "Hi, I'm Rengarajulu! 👋",
+    bullets: [
+      "Engineer by profession ⚙️",
+      "Designer by passion 🎨",
+      "Innovator by mindset 💡",
+      "I turn bold ideas into real products by blending tech, business & design",
+      "Forever curious: I learn by doing",
+      "Mission: build things that leave a lasting impact 🚀"
+    ]
+  },
+  hometown: {
+    title: "📍 Home Base",
+    bullets: ["Tiruchirappalli (Trichy)", "Tamil Nadu, India", "Home of the iconic Rock Fort"]
+  },
+  languages: {
+    title: "🗣️ I speak 3 languages",
+    bullets: ["Tamil", "English", "Telugu"]
+  },
 
-  languages: ["Tamil", "English", "Telugu"],
-
-  // icon names are drawn by the game: books, skateboard, football, strawhat,
-  // swords, starballs, dumbbells, joystick, music, watch, drawing, camera
+  // Floating props on the start screen. icon names are drawn by the game:
+  // skateboard, football, strawhat, starballs, dumbbells, joystick, music, painting, camera
   hobbies: [
-    { icon: "books", label: "Books" },
     { icon: "skateboard", label: "Skateboard" },
     { icon: "football", label: "Football" },
-    { icon: "strawhat", label: "Straw Hat" },
-    { icon: "swords", label: "Three Swords" },
-    { icon: "starballs", label: "Star Balls" },
-    { icon: "dumbbells", label: "Fitness" },
-    { icon: "joystick", label: "Gaming" },
+    { icon: "strawhat", label: "Luffy Hat" },
+    { icon: "starballs", label: "Dragon Balls" },
+    { icon: "dumbbells", label: "Dumbbells" },
+    { icon: "joystick", label: "Joystick" },
     { icon: "music", label: "Music" },
-    { icon: "watch", label: "Watches" },
-    { icon: "drawing", label: "Drawing" },
-    { icon: "camera", label: "Photo & Video" }
+    { icon: "painting", label: "Painting" },
+    { icon: "camera", label: "Photography" }
   ],
 
   education: {
-    degree: "B.E. Mechanical Engineering",
-    school: "Mookambigai College of Engineering, Trichy",
-    years: "2015 – 2019",
+    title: "🎓 B.E. Mechanical Engineering",
+    school: "Mookambigai College of Engineering",
+    bullets: ["Mookambigai College of Engineering, Trichy", "Class of 2015 – 2019", "Trained to design, build & fix real machines"],
     awards: [
-      { title: "Student of the Year", text: "Mechanical Engineering department." },
+      { title: "🏅 Student of the Year", bullets: ["Top student of the Mechanical Engineering department"] },
       {
-        title: "Best Project Award",
-        text: "Chadder Table: a 3-in-1 transformable furniture (Chair, Ladder & Table), designed and fabricated by me.",
+        title: "🏆 Best Project Award",
+        bullets: ["Chadder Table: one piece, three uses", "Chair ➜ Ladder ➜ Table", "Designed & fabricated by me, from sketch to finished build"],
         img: "chadder-table"
       }
     ]
@@ -68,7 +77,7 @@ window.RESUME = {
       items: [
         { name: "Stakeholder Mgmt", level: 4 }, { name: "Project Mgmt", level: 4 },
         { name: "Vendor Mgmt", level: 4 }, { name: "Research & Analysis", level: 4 },
-        { name: "Media & Marketing", level: 4 }, { name: "Business Understanding", level: 4 }
+        { name: "Media & Marketing", level: 4 }, { name: "Business Sense", level: 4 }
       ]
     }
   ],
@@ -77,21 +86,20 @@ window.RESUME = {
     {
       company: "Titan Company Limited",
       logo: "assets/titan-logo.jpg",
-      role: "Deputy Manager / Digital Functional Consultant",
-      dates: "Dec 2022 – Present",
-      location: "Hosur, Tamil Nadu",
+      title: "💼 Titan Company Limited",
+      bullets: ["Deputy Manager / Digital Functional Consultant", "Dec 2022 – Present", "Hosur, Tamil Nadu"],
       points: [
         {
-          title: "Digital Transformation Journey",
-          text: "Building and supporting SAP, low-code/no-code, AI and technology solutions to drive process improvements, operational efficiency and business alignment of ISCM operations across 7 manufacturing plants."
+          title: "🔄 Digital Transformation",
+          bullets: ["Driving SAP, low-code/no-code & AI solutions", "Across ISCM operations in 7 manufacturing plants", "Smarter processes, faster operations, aligned business"]
         },
         {
-          title: "Team & Stakeholder Management",
-          text: "Managing internal and external technical and functional consultants, collaborating with 20+ departments to deliver and support business-critical digital solutions."
+          title: "🤝 Team & Stakeholders",
+          bullets: ["Leading internal & external tech and functional consultants", "Working with 20+ departments", "Delivering business-critical digital solutions"]
         },
         {
-          title: "Innovation & AI",
-          text: "Led multiple AI initiatives. One won the Dream Team Award 2026, and \"Titan Taught AI How to Tell Time\" earned CII Gold Recognition (1st Runner-Up)."
+          title: "🤖 Innovation & AI",
+          bullets: ["Leading multiple AI initiatives", "🏆 Dream Team Award 2026", "🥈 CII Gold Recognition (1st Runner-Up) for \"Titan Taught AI How to Tell Time\""]
         }
       ],
       tech: ["SAP", "AI", "ML", "LLMs", "Low Code", "Design Tools"]
@@ -100,47 +108,35 @@ window.RESUME = {
 
   projects: [
     {
-      name: "Titan Taught AI How to Tell Time",
-      desc: "Automated the final 'running test' inspection of watch assembly using AI/ML and vision technology. Deployed in 7 watch plants across India.",
-      impact: "Lead time down 60%. Accuracy improved from ±3 min to 1 min. Manpower reduced from 30 to 10.",
-      role: "Lead & Functional Coordinator"
+      name: "⌚ Titan Taught AI How to Tell Time",
+      bullets: ["AI + vision tech automates the watch \"running test\"", "Live in 7 watch plants across India", "📉 Lead time cut by 60%", "🎯 Accuracy: ±3 min ➜ 1 min", "👥 Manpower: 30 ➜ 10", "My role: Lead & Functional Coordinator"]
     },
     {
-      name: "Watch Matcher",
-      desc: "An AI app that finds 5 similar watches from a photo of any hot-selling watch (Titan or competitor), showing sales value and component cost, and removing design duplicates early in design thinking.",
-      impact: "Visibility, lead time reduction, inventory reduction.",
-      role: "Coordinator & Functional Consultant"
+      name: "🔍 Watch Matcher",
+      bullets: ["Snap any hot-selling watch (Titan or competitor)", "AI finds the 5 most similar designs", "Shows sales value & component cost", "Kills design duplicates early", "📈 More visibility, less lead time & inventory", "My role: Coordinator & Functional Consultant"]
     },
     {
-      name: "Digital Application Inventory & Integration Landscape",
-      desc: "Consolidated and mapped all live and sunset digital applications and integrations across the Titan Watches ISCM value chain.",
-      impact: "First time in 20 years: visibility, digitalization and traceability.",
-      role: "Lead & Data Mapping"
+      name: "🗺️ Digital App Inventory & Integration Map",
+      bullets: ["Mapped every live & sunset app and integration", "Across the Titan Watches ISCM value chain", "🥇 A first in 20 years", "My role: Lead & Data Mapping"]
     },
     {
-      name: "Business Process Mapping for New Watch Products",
-      desc: "AS-IS mapping from design to delivery of a new product, covering 7+ key and 10+ sub-departments and 35+ sub-processes.",
-      impact: "First time in Titan: visibility, digitalization and traceability.",
-      role: "Coordinator, Data Collection & Mapping"
+      name: "🧭 New Watch Product Process Map",
+      bullets: ["End-to-end AS-IS map: design ➜ delivery", "7+ key & 10+ sub-departments", "35+ sub-processes untangled", "🥇 A first for Titan", "My role: Coordinator, Data Collection & Mapping"]
     },
     {
-      name: "Visual Merchandising Process Mapping & Portal",
-      desc: "AS-IS mapping of the Visual Merchandising team, digitalized into a portal integrated with SAP and other relevant software.",
-      impact: "First time in Titan: visibility, digitalization and traceability.",
-      role: "Coordinator, Business Mapping & Portal Functional Consultant"
+      name: "🛍️ Visual Merchandising Portal",
+      bullets: ["Mapped the Visual Merchandising team's process", "Turned it into a portal linked to SAP & more", "🥇 A first for Titan", "My role: Coordinator, Business Mapping & Portal Consultant"]
     },
     {
-      name: "Smart Watch Assembly & Packaging Setup",
-      desc: "Established the end-to-end assembly and packaging process for Titan brand smart watches at a Chennai-based vendor plant.",
-      impact: "Go-to-market, production and revenue increased.",
-      role: "IT Lead & Coordinator"
+      name: "📦 Smart Watch Assembly Setup",
+      bullets: ["Built end-to-end smart watch assembly & packaging", "At a Chennai-based vendor plant", "📈 Faster go-to-market, more production & revenue", "My role: IT Lead & Coordinator"]
     }
   ],
 
   galleries: [
     {
-      title: "Watch & Clock Designs",
-      desc: "Some of my designs. Hope you like them, enjoy!",
+      title: "⌚ Watch & Clock Designs",
+      bullets: ["Sketched & designed by me", "Tap any frame to zoom in"],
       images: [
         { id: "chronos-watch", title: "Chronos Watch" },
         { id: "mixtape-watch", title: "Mixtape Watch" },
@@ -150,8 +146,8 @@ window.RESUME = {
       ]
     },
     {
-      title: "Jewelry, Sunglass & Handbag Designs",
-      desc: "Some of my designs. Hope you like them, enjoy!",
+      title: "💎 Jewelry, Sunglass & Handbags",
+      bullets: ["More of my designs", "Hope you enjoy them!"],
       images: [
         { id: "nectar-jewelry", title: "Nectar Jewelry" },
         { id: "jewel-shades-sunglass", title: "Jewel Shades Sunglass" },
@@ -161,31 +157,25 @@ window.RESUME = {
       ]
     },
     {
-      title: "Chadder Table",
-      desc: "Best Project Award in college. 3-in-1 transformable furniture (Chair, Ladder & Table), designed and fabricated by me.",
+      title: "🪑 Chadder Table",
+      bullets: ["Best Project Award winner", "Chair + Ladder + Table in one", "Designed & fabricated by me"],
       images: [{ id: "chadder-table", title: "Chadder Table" }]
     }
   ],
 
-  // icon: cup, medal, star, globe, shoe, bomb, play
+  // icon: cup, medal, star, globe, shoe, sticks, play
   achievements: [
-    { icon: "cup", title: "Dream Team Award", issuer: "Titan Company Limited", year: "2026",
-      note: "For \"Titan Taught AI How to Tell Time\": automating the watch running test with AI/ML and vision technology." },
-    { icon: "medal", title: "1st Runner-Up, Gold Recognition", issuer: "CII: Digitalization & AI for Quality Improvements", year: "2025",
-      note: "For \"Titan Taught AI How to Tell Time\"." },
-    { icon: "star", title: "Top 10 Finalist", issuer: "CII: Young Manufacturing Manager", year: "2024",
-      note: "For a sustainable packaging design." },
-    { icon: "cup", title: "Portfoliothon 2025", issuer: "Online event I conducted for college students", year: "2025",
-      note: "50+ participants, 5 judges, 3 winners." },
-    { icon: "globe", title: "Guinness World Record Participant & Top 100 Semi-Finalist", issuer: "Agentic AI Day by Google & Hack2Skill", year: "2025",
-      note: "Built Bengaluru's Pulse: an agentic AI app that turns the city's data overload into a living, real-time map of the city's pulse." },
-    { icon: "shoe", title: "35 km Marathon Finisher (x2)", issuer: "Titan Run: Go Green. Live Green.", year: "2023 & 2024",
-      note: "2024 in 5 h 15 min. 2023 in 5 h 45 min." },
-    { icon: "bomb", title: "Guinness World Record Attempt", issuer: "World's Largest Popsicle Stick Bomb", year: "2019",
-      note: "A chain reaction from one trigger stick: 1 lakh sticks, 4 people, 12 days, 120+ hours. We failed, and learned a lot!" },
-    { icon: "play", title: "Rise of Renga: YouTube Channel", issuer: "Creator", year: "Ongoing",
-      note: "5,000+ subscribers, 70+ videos, 0.75 million views and counting." }
+    { icon: "cup", title: "🏆 Dream Team Award · 2026", bullets: ["Titan Company Limited", "For \"Titan Taught AI How to Tell Time\"", "AI/ML + vision automating the watch running test"] },
+    { icon: "medal", title: "🥈 CII Gold, 1st Runner-Up · 2025", bullets: ["Digitalization & AI for Quality Improvements", "For \"Titan Taught AI How to Tell Time\""] },
+    { icon: "star", title: "⭐ Top 10 Finalist · 2024", bullets: ["CII Young Manufacturing Manager", "For a sustainable packaging design"] },
+    { icon: "cup", title: "🎤 Portfoliothon · 2025", bullets: ["Online event I organised for college students", "50+ participants · 5 judges · 3 winners"] },
+    { icon: "globe", title: "🌍 Guinness World Record Participant · 2025", bullets: ["Top 100 semi-finalist, Agentic AI Day by Google & Hack2Skill", "Built \"Bengaluru's Pulse\": an agentic AI app that turns city data overload into a live map of the city"] },
+    { icon: "shoe", title: "🏃 35 km Marathon Finisher ×2", bullets: ["Titan Run: Go Green. Live Green.", "2023: 5 h 45 min", "2024: 5 h 15 min (30 min faster!)"] },
+    { icon: "sticks", title: "🧨 Guinness World Record Attempt · 2019", bullets: ["World's Largest Popsicle Stick Bomb", "1 lakh sticks · 4 people · 12 days · 120+ hours", "The chain broke, but what a ride!"] },
+    { icon: "play", title: "▶️ Rise of Renga · YouTube", bullets: ["5,000+ subscribers", "70+ videos", "0.75 million views and counting"] }
   ],
+
+  contactPanel: { title: "📬 Let's connect!", bullets: ["Reach the flag to send me a message", "Or find me on YouTube, LinkedIn & GitHub"] },
 
   contact: {
     // Get a free key at https://web3forms.com (enter the email that should receive messages)
