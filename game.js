@@ -12,7 +12,7 @@
   const G = 2600, MAXV = 950, MAXW = 520, ACC = 3200, KEY_SPEED = 820;
   const HERO_H = 142, INK = "#1d1d2b";
   const SURFACE = 640, SWIM_Y = 1200, SEABED = 1300;
-  const UG_FLOOR = GROUND + 800, CAVE_TOP = GROUND + 260, SKY_FLOOR = GROUND - 760, RIM = GROUND - 100, RIG_S = 0.222;
+  const UG_FLOOR = GROUND + 800, CAVE_TOP = GROUND + 260, SKY_FLOOR = GROUND - 760, RIM = GROUND - 100, RIG_S = 0.6;
   const HEAD = "Fredoka, Nunito, sans-serif", BODY = "Nunito, system-ui, sans-serif";
   const SKIN = "#f6c49a", SKIN_D = "#d99a6c", HOOD = "#e53b2f", HOOD_D = "#a92319", JEANS = "#2f5590", JEANS_D = "#1f3a66";
 
@@ -86,10 +86,10 @@
   function loadImg(key, src) {
     return new Promise((res) => { if (!src) return res(); const i = new Image(); i.onload = () => { IMG[key] = i; res(); }; i.onerror = () => res(); i.src = src; });
   }
-  const loads = [loadImg("atlas", "assets/hero-atlas.png"), loadImg("logo0", R.work[0] && R.work[0].logo)];
+  const loads = [loadImg("atlas", "assets/hero-sprites.png"), loadImg("logo0", R.work[0] && R.work[0].logo)];
   let rig = null;
   R.galleries.forEach((g) => g.images.forEach((im) => loads.push(loadImg(im.id, "assets/gallery/thumb/" + im.id + ".jpg"))));
-  function prepHead() { if (IMG.atlas && window.HeroRig) rig = window.HeroRig(IMG.atlas); }
+  function prepHead() { if (IMG.atlas && window.HeroSprites) rig = window.HeroSprites(IMG.atlas); }
 
   // ---------- world ----------
   const levels = [], panels = [], hazards = [], blocks = [], coins = [], frames = [], trophies = [], landmarks = [], signs = [], decor = [], startProps = [];
@@ -1757,57 +1757,42 @@
   // ---------- hero (rig built from your character sheet) ----------
   function heroPose() {
     const m = hero.mode, t = time;
-    const air = (ex) => hero.vy < 0 ? { legs: [[0.95, -1.4], [-0.35, -0.5]], arms: [[2.5, 0.3], [-0.7, 0.8]], bob: 0, expr: ex || "laugh" } : { legs: [[0.4, -0.7], [-0.2, -0.35]], arms: [[1.9, 0.4], [1.5, 0.5]], bob: 0, expr: ex || (hero.vy > 350 ? "wow" : "smile") };
+    const air = () => ({ f: hero.vy < 0 ? "jump" : "fall", bob: 0 });
+    const stride = () => ({ f: Math.floor(hero.phase / 2.6) % 2 ? "walk" : "run", bob: -Math.abs(Math.sin(hero.phase / 2.6 * Math.PI)) * 4 });
     if (m === "pipe") {
       const ty = hero.anim ? hero.anim.type : "";
-      if (ty === "hop" || ty === "fall" || ty === "rise") return air(ty === "rise" ? "laugh" : "wow");
-      if (ty === "walk") { const p = hero.phase; return { legs: [[Math.sin(p) * 0.7, -(0.2 + Math.max(0, Math.cos(p)) * 1.1)], [Math.sin(p + Math.PI) * 0.7, -(0.2 + Math.max(0, Math.cos(p + Math.PI)) * 1.1)]], arms: [[-Math.sin(p) * 0.7, 1.1], [Math.sin(p) * 0.7, 1.1]], bob: 0, expr: "wow" }; }
-      return { legs: [[0.03, -0.02], [-0.03, -0.02]], arms: [[2.9, 0.1], [3.4, -0.1]], bob: 0, expr: ty === "pop" ? "laugh" : "wow" };
+      if (ty === "hop" || ty === "rise") return air();
+      if (ty === "fall") return { f: "fall", bob: 0 };
+      if (ty === "walk") return stride();
+      if (ty === "pop") return { f: "jump", bob: 0 };
+      return { f: "idle", bob: 0 };
     }
-    if (m === "climb") {
-      const c = hero.climb * 0.03, s = Math.sin(c), up = hero.vy <= 0;
-      return { legs: [[0.75 + s * 0.4, -1.3 - s * 0.35], [0.75 - s * 0.4, -1.3 + s * 0.35]], arms: [[2.55 + s * 0.35, 0.35], [2.55 - s * 0.35, 0.35]], bob: 0, expr: up ? "smile" : "laugh" };
-    }
-    if (m === "swim") {
-      if (Math.abs(hero.vx) > 40) { const s = hero.swim * 5; return { legs: [[Math.sin(s * 1.6) * 0.35, -0.25], [-Math.sin(s * 1.6) * 0.35, -0.25]], arms: [[s % (Math.PI * 2), 0.15], [(s + Math.PI) % (Math.PI * 2), 0.15]], bob: 0, expr: "smile" }; }
-      const s = t * 3; return { legs: [[Math.sin(s) * 0.3, -0.5], [-Math.sin(s) * 0.3, -0.5]], arms: [[1.3 + Math.sin(s) * 0.35, 0.7], [1.1 - Math.sin(s) * 0.35, 0.7]], bob: 0, expr: "smile" };
-    }
-    if (m === "dive") return { legs: [[0.06, -0.05], [-0.04, -0.12]], arms: [[Math.PI - 0.1, 0], [Math.PI + 0.06, 0]], bob: 0, expr: "wow" };
-    if (m === "leap") return air("laugh");
-    if (!hero.onGround) return air(hero.angryT > 0 ? "angry" : null);
-    const sp = Math.abs(hero.vx);
-    if (sp > 30) {
-      const p = hero.phase, k = clamp(sp / 500, 0.45, 1);
-      const leg = (q) => [Math.sin(q) * 0.8 * k, -(0.2 + Math.max(0, Math.cos(q)) * 1.25 * k)];
-      return { legs: [leg(p), leg(p + Math.PI)], arms: [[-Math.sin(p) * 0.85 * k, 1.1], [Math.sin(p) * 0.85 * k, 1.1]], bob: -Math.abs(Math.cos(p)) * 4 * k, expr: hero.angryT > 0 ? "angry" : "smile" };
-    }
-    // finish line: jump for joy, then a thumbs up
+    if (m === "climb") { const c = hero.climb * 0.03; return { f: "climb", bob: Math.sin(c * 2) * 4, tilt: Math.sin(c) * 0.06 }; }
+    if (m === "swim" && Math.abs(hero.vx) < 40) return { f: "fall", bob: Math.sin(t * 3) * 3 };
+    if (m === "swim" || m === "dive") return { f: "swim", bob: 0, center: true, tilt: Math.sin(t * 6) * 0.04 };
+    if (m === "leap") return air();
+    if (!hero.onGround) return air();
+    if (hero.squash > 0.55) return { f: "crouch", bob: 0 };
+    if (Math.abs(hero.vx) > 30) return stride();
+    // finish line: jump for joy with a fist pump, then a victory peace sign
     if (celebrated && hero.cheerT >= 0 && Math.abs(hero.x - FLAG_X) < 260) {
-      if (hero.cheerT < 2.6) {
-        const h = Math.abs(Math.sin(hero.cheerT * Math.PI * 1.6)), tuck = h > 0.15;
-        return { legs: tuck ? [[0.7, -1.2], [-0.2, -0.9]] : [[0.1, -0.1], [-0.1, -0.1]], arms: [[2.85, 0.25], [3.45, -0.25]], bob: -h * 46, expr: "laugh" };
-      }
-      const b = Math.sin(t * 2.4);
-      return { legs: [[0.08, -0.02], [-0.12, -0.02]], arms: [[0.75 + b * 0.05, 0], [-0.35, 1.7]], bob: b * 0.8, expr: Math.floor(t * 0.7) % 3 === 2 ? "wink" : "laugh", near: "thumb" };
+      if (hero.cheerT < 2.6) { const h = Math.abs(Math.sin(hero.cheerT * Math.PI * 1.6)); return { f: h > 0.12 ? "jump" : "crouch", bob: -h * 50 }; }
+      return { f: "victory", bob: -Math.abs(Math.sin(t * 3)) * 4 };
     }
     // start screen + idle: wave hello with a peace sign
-    const hello = !started || (idle > 6 && (idle % 9) < 2.4);
-    if (hello) {
-      const w = Math.sin(t * 7) * 0.18, b = Math.abs(Math.sin(t * 3.2));
-      return { legs: [[0.08, -0.04 - b * 0.1], [-0.1, -0.04 - b * 0.1]], arms: [[2.55 + w, 0.35], [-0.12, 0.35]], bob: -b * 3, expr: "wink", near: "peace" };
-    }
-    const b = Math.sin(t * 2.4);
-    return { legs: [[0.06, -0.02], [-0.06, -0.02]], arms: [[0.12 + b * 0.03, 0.3], [-0.1 - b * 0.03, 0.35]], bob: b * 0.8, expr: hero.angryT > 0 ? "angry" : "smile" };
+    if (!started || (idle > 6 && (idle % 9) < 2.4)) return { f: "victory", bob: -Math.abs(Math.sin(t * 3.2)) * 5 };
+    return { f: "idle", bob: 0, breathe: Math.sin(t * 2.4) * 0.012 };
   }
   function drawHero() {
     if (!rig) return;
     const P = heroPose();
     if (hero.mode === "land") { const fl = floorAt(hero.x), k = clamp(1 - (fl - hero.y) / 400, 0.3, 1); ctx.fillStyle = `rgba(0,0,0,${0.24 * k})`; ctx.beginPath(); ctx.ellipse(hero.x, fl + 2, 30 * k, 6 * k, 0, 0, 7); ctx.fill(); }
-    const sq = hero.squash, sx = 1 + sq * 0.12, sy = 1 - sq * 0.14;
+    const sq = P.f === "crouch" ? 0 : hero.squash, sx = 1 + sq * 0.12, sy = 1 - sq * 0.14 + (P.breathe || 0);
     ctx.save();
     ctx.translate(hero.x, hero.y - HERO_H / 2 + P.bob);
-    ctx.scale(hero.face, 1); ctx.rotate(hero.rot); ctx.translate(0, HERO_H / 2); ctx.scale(sx * RIG_S, sy * RIG_S);
-    rig.draw(ctx, P);
+    ctx.scale(hero.face, 1);
+    if (P.center) { ctx.rotate(hero.rot - Math.PI / 2 + (P.tilt || 0)); ctx.scale(RIG_S, RIG_S); rig.draw(ctx, P.f, true); }
+    else { ctx.rotate(hero.rot + (P.tilt || 0)); ctx.translate(0, HERO_H / 2); ctx.scale(sx * RIG_S, sy * RIG_S); rig.draw(ctx, P.f); }
     ctx.restore();
   }
 
