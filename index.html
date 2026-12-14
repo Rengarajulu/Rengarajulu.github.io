@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rengarajulu | Interactive Game Resume</title>
+  <meta name="description" content="Rengarajulu, Digital Engineer. Play through my resume: about me, education, skills, work experience, projects, designs and achievements." />
+  <meta name="theme-color" content="#5c94fc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/hero.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="Interactive resume game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="hudLevel">START</div>
+      <div class="progress"><div id="progressFill"></div><div id="progressTicks"></div></div>
+    </div>
+    <div class="hud-right">
+      <div class="coins"><span class="coin-ico"></span>×<span id="coinCount">0</span></div>
+      <button id="soundBtn" class="hud-btn" title="Music on/off" aria-label="Toggle sound">♪</button>
+      <button id="menuBtn" class="hud-btn" title="Jump to a level" aria-label="Level menu">☰</button>
+    </div>
+  </div>
+  <nav id="menu" class="hidden" aria-label="Levels"></nav>
+  <div id="hint" class="hidden">Scroll <b>↓</b> / <b>↑</b> or press <b>↓</b> <b>↑</b> to move</div>
+
+  <!-- Start screen -->
+  <div id="start">
+    <div class="start-card">
+      <img src="assets/hero.png" alt="" class="start-hero" />
+      <h1 id="startName"></h1>
+      <p class="start-title" id="startTitle"></p>
+      <p class="start-tag" id="startTag"></p>
+      <button id="startBtn">▶ PRESS START</button>
+      <p class="start-help">
+        <span class="desk">Scroll the mouse wheel or use the <b>↓ ↑</b> keys to play</span>
+        <span class="mob">Swipe up and down to play</span>
+      </p>
+    </div>
+  </div>
+
+  <div id="banner" class="hidden"><small id="bannerNum"></small><span id="bannerName"></span></div>
+  <div id="fade"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box lb-box">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <img id="lbImg" alt="" />
+      <p id="lbCap"></p>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div id="contact" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-box contact-box">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <h2 id="contactTitle">🏁 You made it! Let's talk</h2>
+      <p class="sub">Thanks for playing through my resume. Drop me a message:</p>
+      <form id="contactForm">
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name" /></label>
+        <label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+        <label>Message<textarea name="message" required maxlength="2000" rows="4"></textarea></label>
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+        <button type="submit" id="sendBtn">Send message ➤</button>
+        <p id="formStatus" role="status"></p>
+      </form>
+      <div class="links" id="links"></div>
+      <button id="replayBtn" class="ghost">↺ Play again from the start</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
