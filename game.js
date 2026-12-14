@@ -565,15 +565,17 @@
     // keep resting spots out of hazards and out of mid-air dive arcs
     if (idle > 0.25 && !hero.lock) {
       const hz = hazardAt(target);
-      if (hz) target = (target - hz.x0 < hz.x1 - target) ? hz.x0 - 40 : hz.x1 + 40;
+      // push the resting spot past the obstacle in the direction the hero is already heading (no turning back)
+      const past = (a, b, lo, hi) => hero.x <= a ? hi : hero.x >= b ? lo : (target - a < b - target ? lo : hi);
+      if (hz) target = past(hz.x0, hz.x1, hz.x0 - 40, hz.x1 + 40);
       if (A) {
-        if (target > A.D0 - 10 && target < A.D1 + 40) target = (target - A.D0 < A.D1 - target) ? A.D0 - 30 : A.D1 + 100;
-        if (target > A.R1 - 40 && target < A.L1 + 10) target = (target - A.R1 < A.L1 - target) ? A.R1 - 100 : A.L1 + 70;
+        if (target > A.D0 - 10 && target < A.D1 + 40) target = past(A.D0, A.D1, A.D0 - 30, A.D1 + 100);
+        if (target > A.R1 - 40 && target < A.L1 + 10) target = past(A.R1, A.L1, A.R1 - 100, A.L1 + 70);
       }
       if (CAVE) {
         const { pa, pb } = CAVE;
-        if (target > pa - 75 && target < pa + 110) target = (target - (pa - 75) < pa + 110 - target) ? pa - 95 : pa + 130;
-        if (target > pb - 55 && target < pb + 200) target = (target - (pb - 55) < pb + 200 - target) ? pb - 75 : pb + 220;
+        if (target > pa - 75 && target < pa + 110) target = past(pa - 75, pa + 110, pa - 95, pa + 130);
+        if (target > pb - 55 && target < pb + 200) target = past(pb - 55, pb + 200, pb - 75, pb + 220);
       }
       target = clamp(target, 120, WORLD_END);
     }
@@ -601,7 +603,7 @@
       hero.vx += clamp(dv, -a, a);
       if (Math.abs(target - hero.x) < 2 && Math.abs(hero.vx) < 30) hero.vx = 0;
       hero.x += hero.vx * dt;
-      if (Math.abs(hero.vx) > 25) hero.face = Math.sign(hero.vx);
+      if (Math.abs(hero.vx) > 60 && Math.sign(target - hero.x) === Math.sign(hero.vx)) hero.face = Math.sign(hero.vx);
 
       if (!zone && hero.onGround && Math.abs(hero.vx) > 5) {
         const d = Math.sign(hero.vx), fl = floorAt(hero.x);
